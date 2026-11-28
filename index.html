@@ -87,6 +87,25 @@ button{
  box-shadow:0 8px 25px #60418b45;
 }
 
+/* ROSE NEXT BUTTON */
+.rose-btn{
+ background:linear-gradient(120deg,#ffb3c6,#e75480);
+ color:white;
+ border:0;
+ padding:15px 45px;
+ border-radius:40px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 8px 25px #e7548050;
+ margin-top:35px;
+ transition:0.3s;
+}
+
+.rose-btn:active{
+ transform:scale(0.95);
+}
+
 .letter{
  background:#fffdf5;
  padding:25px;
@@ -205,44 +224,70 @@ button{
  <div class="paper">
   <div class="emoji">🧸</div>
   <div class="small">A LITTLE MESSAGE FOR YOU</div>
+
   <h1>Anu... I Have Something to Say 🥺</h1>
-  <p class="script">I just want you to hear me out, from my heart.</p>
-  <button onclick="go('second')">Hear me out 💗</button>
+
+  <p class="script">
+   I just want you to hear me out, from my heart.
+  </p>
+
+  <button onclick="go('second')">
+   Hear me out 💗
+  </button>
  </div>
 </section>
 
 <!-- SECOND INTRO -->
 <section class="screen" id="second">
  <div class="paper">
+
   <div class="emoji">🐻‍❄️💗🐻</div>
+
   <h2>Every Little Thing About You</h2>
+
   <p class="script">
    Your smile makes my ordinary days beautiful.
    Your voice feels like my favourite song.
    You are my favourite person, Anu. 🥺
   </p>
-  <div class="small">YOU ARE SO SPECIAL TO ME ✨</div>
+
+  <div class="small">
+   YOU ARE SO SPECIAL TO ME ✨
+  </div>
+
+  <!-- ROSE NEXT BUTTON -->
+  <button class="rose-btn" onclick="go('envelope')">
+   Next → 💗
+  </button>
+
  </div>
 </section>
 
 <!-- ENVELOPE -->
 <section class="screen" id="envelope">
  <div class="paper">
+
   <div class="emoji">💌</div>
+
   <h2>A Letter From My Heart</h2>
-  <p class="script">Something special is waiting for you...</p>
+
+  <p class="script">
+   Something special is waiting for you...
+  </p>
 
   <div class="envelope" id="env" onclick="openLetter()">
    <div class="peek">💗💙💜</div>
   </div>
 
   <p class="script">Tap the envelope to open 💌</p>
+
  </div>
 </section>
 
 <!-- LOVE LETTER -->
 <section class="screen" id="letter">
  <div class="paper">
+
   <div class="small">JUST FOR YOU ANU 💜</div>
 
   <div class="letter">
@@ -274,23 +319,35 @@ Forever yours,
   <button onclick="showLoading()" style="margin-top:20px">
    One Last Thing... 🥺
   </button>
+
  </div>
 </section>
 
 <!-- LOADING -->
 <section class="screen" id="loading">
  <div class="paper">
+
   <div class="emoji">💜</div>
+
   <h2>Sending You All My Love...</h2>
-  <p class="script">Yours, 👀 DHIVA is right here... always 💜</p>
-  <div class="progress"><span></span></div>
+
+  <p class="script">
+   Yours, 👀 DHIVA is right here... always 💜
+  </p>
+
+  <div class="progress">
+   <span></span>
+  </div>
+
  </div>
 </section>
 
 <!-- FINAL -->
 <section class="screen" id="final">
  <div class="paper">
+
   <div class="emoji">🥺💜</div>
+
   <div class="small">ALWAYS AND FOREVER</div>
 
   <h1 style="color:#7046a7">
@@ -305,40 +362,50 @@ Forever yours,
 
   <div class="emoji">🧸💌💗</div>
 
-  <button onclick="go('intro')">Read Again 💞</button>
+  <button onclick="go('intro')">
+   Read Again 💞
+  </button>
+
  </div>
 </section>
 
 <script>
+
 function go(id){
  document.querySelectorAll('.screen').forEach(s=>{
   s.classList.remove('active');
  });
+
  document.getElementById(id).classList.add('active');
 }
 
+// INTRO TO SECOND PAGE
 setTimeout(()=>{
  go('second');
- setTimeout(()=>{
-  go('envelope');
- },4000);
 },5000);
 
+// OPEN ENVELOPE
 function openLetter(){
+
  document.getElementById('env').classList.add('open');
 
  setTimeout(()=>{
   go('letter');
  },1000);
+
 }
 
+// FINAL LOADING
 function showLoading(){
+
  go('loading');
 
  setTimeout(()=>{
   go('final');
  },3200);
+
 }
+
 </script>
 
 </body>

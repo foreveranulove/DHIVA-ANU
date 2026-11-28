@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Anu 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Kalam&family=Quicksand:wght@400;600;700&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:linear-gradient(135deg,#fff7fc,#eee5ff);
+ font-family:Quicksand,sans-serif;
+ color:#35234d;
+ overflow:hidden;
+}
+
+.screen{
+ position:fixed;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .8s;
+}
+
+.screen.active{
+ opacity:1;
+ pointer-events:auto;
+}
+
+.paper{
+ width:100%;
+ max-width:650px;
+ min-height:85vh;
+ padding:35px 25px;
+ border:2px solid #eadcf6;
+ border-radius:28px;
+ background:#ffffffd9;
+ box-shadow:0 15px 60px #8c6aaa25;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
+
+h1,h2{
+ font-family:"DM Serif Display",serif;
+ font-weight:400;
+}
+
+h1{font-size:clamp(35px,8vw,55px)}
+h2{font-size:clamp(29px,7vw,40px)}
+
+.emoji{font-size:65px}
+
+.script{
+ font-family:Kalam,cursive;
+ font-size:21px;
+ line-height:1.8;
+ color:#80648e;
+}
+
+.small{
+ letter-spacing:3px;
+ font-size:12px;
+ font-weight:bold;
+ color:#9879aa;
+}
+
+button{
+ background:linear-gradient(120deg,#a47ae8,#38206e);
+ color:white;
+ border:0;
+ padding:16px 35px;
+ border-radius:40px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 8px 25px #60418b45;
+}
+
+.letter{
+ background:#fffdf5;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 10px 30px #5d42651a;
+ text-align:left;
+ font-family:Kalam,cursive;
+ font-size:18px;
+ line-height:1.75;
+ max-height:55vh;
+ overflow-y:auto;
+}
+
+.signature{
+ text-align:right;
+ color:#7145a5;
+ font-weight:bold;
+ font-size:19px;
+ margin-top:15px;
+}
+
+.envelope{
+ width:250px;
+ height:165px;
+ background:#f4ad36;
+ position:relative;
+ margin:65px auto 25px;
+ border-radius:8px;
+ cursor:pointer;
+}
+
+.envelope:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:#ffd16a;
+ clip-path:polygon(0 0,50% 60%,100% 0);
+ z-index:3;
+}
+
+.envelope:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:#e99b20;
+ clip-path:polygon(0 100%,50% 45%,100% 100%);
+ z-index:2;
+}
+
+.peek{
+ position:absolute;
+ background:#fffdf0;
+ width:80%;
+ height:145px;
+ left:10%;
+ top:-55px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:35px;
+ border-radius:8px;
+ transition:1s;
+}
+
+.envelope.open .peek{
+ transform:translateY(-100px);
+}
+
+.progress{
+ width:180px;
+ height:5px;
+ background:#eadcf6;
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.progress span{
+ display:block;
+ height:100%;
+ background:#8055c9;
+ animation:loading 3s linear forwards;
+}
+
+@keyframes loading{
+ to{width:100%}
+}
+
+.heart{
+ position:fixed;
+ color:#f3a3c4;
+ font-size:25px;
+ animation:float 4s infinite ease-in-out;
+ pointer-events:none;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-20px)}
+}
+
+@media(max-height:700px){
+ .paper{min-height:90vh;padding:18px}
+ .letter{font-size:16px;max-height:48vh}
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart" style="top:12%;left:10%">♥</div>
+<div class="heart" style="top:20%;right:10%">♥</div>
+<div class="heart" style="bottom:15%;left:12%">♥</div>
+<div class="heart" style="bottom:12%;right:12%">♥</div>
+
+<!-- INTRO -->
+<section class="screen active" id="intro">
+ <div class="paper">
+  <div class="emoji">🧸</div>
+  <div class="small">A LITTLE MESSAGE FOR YOU</div>
+  <h1>Anu... I Have Something to Say 🥺</h1>
+  <p class="script">I just want you to hear me out, from my heart.</p>
+  <button onclick="go('second')">Hear me out 💗</button>
+ </div>
+</section>
+
+<!-- SECOND INTRO -->
+<section class="screen" id="second">
+ <div class="paper">
+  <div class="emoji">🐻‍❄️💗🐻</div>
+  <h2>Every Little Thing About You</h2>
+  <p class="script">
+   Your smile makes my ordinary days beautiful.
+   Your voice feels like my favourite song.
+   You are my favourite person, Anu. 🥺
+  </p>
+  <div class="small">YOU ARE SO SPECIAL TO ME ✨</div>
+ </div>
+</section>
+
+<!-- ENVELOPE -->
+<section class="screen" id="envelope">
+ <div class="paper">
+  <div class="emoji">💌</div>
+  <h2>A Letter From My Heart</h2>
+  <p class="script">Something special is waiting for you...</p>
+
+  <div class="envelope" id="env" onclick="openLetter()">
+   <div class="peek">💗💙💜</div>
+  </div>
+
+  <p class="script">Tap the envelope to open 💌</p>
+ </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="screen" id="letter">
+ <div class="paper">
+  <div class="small">JUST FOR YOU ANU 💜</div>
+
+  <div class="letter">
+My sweetest Anu, 💜
+
+I don't know if I can ever find words beautiful enough to describe what you mean to me. But I want to try, because you deserve to be reminded how special you are.
+
+You are the smile that quietly makes my day better, the thought that stays in my mind even when I'm busy, and the person whose happiness means so much to me.
+
+Even a simple "Hey" from you can make my whole day feel different. 🥺
+
+I love your little ways, your laugh, your voice, your cute expressions, and all the tiny things that make you YOU.
+
+I don't need every day to be perfect. I just want to share the ordinary days with you and turn them into beautiful memories.
+
+If I could make one wish, it would be to keep seeing that pretty smile of yours.
+
+I want to stand beside you, cheer for you, listen to you, understand you, and remind you that you are never alone.
+
+Thank you for being my favourite part of so many days.
+
+You are precious to me, Anu. Today, tomorrow, and in all the little moments in between. ❤️
+
+Forever yours,
+  </div>
+
+  <div class="signature">👀 DHIVA 💜</div>
+
+  <button onclick="showLoading()" style="margin-top:20px">
+   One Last Thing... 🥺
+  </button>
+ </div>
+</section>
+
+<!-- LOADING -->
+<section class="screen" id="loading">
+ <div class="paper">
+  <div class="emoji">💜</div>
+  <h2>Sending You All My Love...</h2>
+  <p class="script">Yours, 👀 DHIVA is right here... always 💜</p>
+  <div class="progress"><span></span></div>
+ </div>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="final">
+ <div class="paper">
+  <div class="emoji">🥺💜</div>
+  <div class="small">ALWAYS AND FOREVER</div>
+
+  <h1 style="color:#7046a7">
+   I Love You,<br>
+   As Always Anu 😭💜
+  </h1>
+
+  <p class="script">
+   Forever yours, 👀 DHIVA 💜<br>
+   This is from your Dhiva.
+  </p>
+
+  <div class="emoji">🧸💌💗</div>
+
+  <button onclick="go('intro')">Read Again 💞</button>
+ </div>
+</section>
+
+<script>
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+}
+
+setTimeout(()=>{
+ go('second');
+ setTimeout(()=>{
+  go('envelope');
+ },4000);
+},5000);
+
+function openLetter(){
+ document.getElementById('env').classList.add('open');
+
+ setTimeout(()=>{
+  go('letter');
+ },1000);
+}
+
+function showLoading(){
+ go('loading');
+
+ setTimeout(()=>{
+  go('final');
+ },3200);
+}
+</script>
+
+</body>
+</html>
